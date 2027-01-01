@@ -17,13 +17,13 @@ for i,s in enumerate(o):
 a.set_yticks(range(len(o)),[nm[s] for s in o]);a.invert_yaxis();a.set_xlim(0,100);a.set_xlabel('Share of 48 random squares (%)')
 a.set_title('Stage of land development in each estate',loc='left',fontsize=12,pad=48,weight='bold')
 a.legend([plt.Rectangle((0,0),1,1,color=h) for *_,h in st],[l for _,l,_ in st],ncol=3,loc='lower left',bbox_to_anchor=(-.01,1.0),frameon=False,fontsize=9,columnspacing=1.2,handlelength=1.1)
-M=[('Colour and texture\nonly','colour'),('Ready-made network,\nnot retrained','frozen'),('Same network, partly\nretrained (one run)','finetune')]
+M=[('Colour and texture\nonly','colour'),('ResNet34,\nnot retrained','frozen'),('ResNet34, partly\nretrained (one run)','finetune')]
 for i,(l,k) in enumerate(M):
   u,v=100*r[k]['rnd'][0],100*r[k]['loo'][0];b.plot([u,v],[i,i],color='#bbb',lw=2,zorder=1)
-  b.scatter(u,i,s=95,color='#8a8a86',edgecolor='white',lw=2,zorder=2,label='Squares from estates it has seen' if i==0 else None);b.scatter(v,i,s=95,color='#257de0',edgecolor='white',lw=2,zorder=3,label='Squares from an estate it has never seen' if i==0 else None)
+  b.scatter(u,i,s=95,color='#8a8a86',edgecolor='white',lw=2,zorder=2,label='Squares from estates in training' if i==0 else None);b.scatter(v,i,s=95,color='#257de0',edgecolor='white',lw=2,zorder=3,label='Squares from an estate left out of training' if i==0 else None)
   hi=u>=v;b.text(u+(1.6 if hi else -1.6),i,f'{u:.0f}',va='center',ha='left' if hi else 'right',color='#555');b.text(v-(1.6 if hi else -1.6),i,f'{v:.0f}',va='center',ha='right' if hi else 'left')
-m=100*r['majority'][0];b.axvline(m,color='#999',lw=1);b.text(m+1,2.62,f'always guessing the commonest stage: {m:.0f}',fontsize=8.5,color='#555',va='center')
-b.set_yticks(range(3),[l for l,_ in M]);b.set_ylim(2.8,-.5);b.set_xlim(30,100);b.set_xlabel('Squares given the right stage (%)');b.set_title('Can a model read the stage?',loc='left',fontsize=12,pad=48,weight='bold')
+m=100*r['majority'][0];b.axvline(m,color='#999',lw=1);b.text(m+1,2.62,f'most common stage only: {m:.0f}',fontsize=8.5,color='#555',va='center')
+b.set_yticks(range(3),[l for l,_ in M]);b.set_ylim(2.8,-.5);b.set_xlim(30,100);b.set_xlabel('Squares given the right stage (%)');b.set_title('Model accuracy',loc='left',fontsize=12,pad=48,weight='bold')
 b.legend(loc='lower left',bbox_to_anchor=(-.02,1.0),frameon=False,fontsize=9,handletextpad=.3)
 b.grid(axis='x',color='#eee');b.set_axisbelow(True)
 for q in (a,b):
