@@ -1,0 +1,7 @@
+data
+work/
+weights/
+__pycache__/
+*.tif
+*.pth
+*.pt
