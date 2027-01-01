@@ -54,4 +54,4 @@ python ../code/a5_fig.py
 python ../code/a6_gpkg.py
 ```
 
-Who owns the images other than Bosila is not confirmed. Keep this repository private until it is.
+I took the drone images myself.
